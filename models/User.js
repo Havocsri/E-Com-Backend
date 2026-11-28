@@ -23,7 +23,6 @@ const userSchema = new mongoose.Schema(
 
 
 userSchema.pre("save", async function () {
-  // If the password did not change, do not it again
   if (!this.isModified("password")) return;
 
   // 10 is the strength of the scrambling

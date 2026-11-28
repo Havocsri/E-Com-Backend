@@ -22,18 +22,28 @@ const seedDatabase = async () => {
   await Product.deleteMany();
   await Product.insertMany(products);
 
+
+ // Admin details come from .env
+const adminEmail = process.env.ADMIN_EMAIL;
+const adminPassword = process.env.ADMIN_PASSWORD;
+  
+   if (!adminEmail || !adminPassword) {
+    //console.log("Set ADMIN_EMAIL and ADMIN_PASSWORD in .env first");
+    process.exit(1);
+  }
+
   // Create the admin only if it does not exist yet
-  const adminExists = await User.findOne({ email: "admin@myshop.com" });
+  const adminExists = await User.findOne({ email: adminEmail });
   if (!adminExists) {
     await User.create({
       name: "Admin",
-      email: "admin@myshop.com",
-      password: "admin123",
+      email: adminEmail,
+      password: adminPassword,
       isAdmin: true,
     });
   }
 
-  console.log("Sample products added. Admin: admin@myshop.com / admin123");
+  console.log("Seed done: products and admin ready");
 
   // Close the script
   process.exit();
