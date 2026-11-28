@@ -12,7 +12,6 @@ const { protect, adminOnly } = require("../middleware/authMiddleware");
 const router = express.Router();
 
 // Logged-in users can place an order and see their own orders.
-// "/mine" is written before "/:id" in later routes so it is not mistaken for an id.
 router.post("/", protect, createOrder);
 router.get("/mine", protect, getMyOrders);
 

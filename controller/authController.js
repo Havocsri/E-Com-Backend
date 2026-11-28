@@ -3,7 +3,7 @@ const User = require("../models/User");
 
 const days = 50;
 const isProduction = process.env.NODE_ENV === "production";
-// Make a login token that expires after days 
+//expires after 50 days 
 const generateToken = (id) =>
   jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: `${days}d` });
 

@@ -137,7 +137,7 @@ const clearCart = async (req, res) => {
    
     res.json({ message: "Cart cleared" });
   } catch (error) {
-      console.log("cart :" ,error.message)
+      //console.log("cart :" ,error.message)
     res.status(500).json({ message: error.message });
   }
 };

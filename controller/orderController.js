@@ -63,7 +63,6 @@ const createOrder = async (req, res) => {
       shippingAddress: shippingAddress.trim(),
     });
      
-       // The order is placed, so empty this user's saved cart
       await Cart.findOneAndUpdate({ user: req.user._id }, { items: [] });
       
     res.status(201).json(order);
@@ -86,7 +85,6 @@ const getMyOrders = async (req, res) => {
 // Get every order in the shop (admin only)
 const getAllOrders = async (req, res) => {
   try {
-    //replaces the user id with that user's name and email
     const orders = await Order.find()
       .populate("user", "name email")
       .sort({ createdAt: -1 });

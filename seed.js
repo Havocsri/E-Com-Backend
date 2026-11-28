@@ -13,7 +13,6 @@ const products = [
   { name: "Backpack", description: "Roomy bag with a laptop sleeve.", price: 1499, image: "https://picsum.photos/seed/backpack/600/450", stock: 15 },
 ];
 
-// Clear old products, add samples, and create the admin account if it is missing
 const seedDatabase = async () => {
   // Connect to MongoDB
   await mongoose.connect(process.env.MONGO_URI);

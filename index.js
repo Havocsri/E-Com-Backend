@@ -45,7 +45,7 @@ app.get("/", (req, res) => {
   res.send("E-commerce API is running");
 });
 
-// Every URL starting with /api/auth goes to authRoutes
+// Every URL starting with /api/ goes to authRoutes
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/orders", orderRoutes);

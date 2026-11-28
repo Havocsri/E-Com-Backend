@@ -24,7 +24,7 @@ const orderSchema = new mongoose.Schema(
     
     shippingAddress: { type: String, required: true },
 
-    // We only accept Cash on Delivery for now
+    //Default payment method is Cash on Delivery
     paymentMethod: { type: String, default: "Cash on Delivery" },
 
     // Order progress. It can only be one of these three values.

@@ -25,7 +25,7 @@ const userSchema = new mongoose.Schema(
 userSchema.pre("save", async function () {
   if (!this.isModified("password")) return;
 
-  // 10 is the strength of the scrambling
+  // number of hashing round
   this.password = await bcrypt.hash(this.password, 10);
 });
 
