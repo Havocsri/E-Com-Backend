@@ -33,6 +33,7 @@ const protect = async (req, res, next) => {
     // Everything is fine, go to the next step
     next();
   } catch (error) {
+       console.log("JWT error:", error.message);
     // The token is fake or expired
     res.status(401).json({ message: "Your login expired, please login again" });
   }
