@@ -12,6 +12,8 @@ const connectDB = require("./config/db");
 // Import the auth routes (register and login)
 const authRoutes = require("./routes/authRoutes");
 
+const productRoutes = require("./routes/productRoutes");
+
 // Create the express app. "app" is our server.
 const app = express();
 
@@ -28,6 +30,7 @@ app.get("/", (req, res) => {
 
 // Every URL starting with /api/auth goes to authRoutes
 app.use("/api/auth", authRoutes);
+app.use("/api/products", productRoutes);
 
 const PORT = process.env.PORT || 5000;
 
