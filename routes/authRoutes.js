@@ -1,5 +1,5 @@
 const express = require("express");
-const { registerUser, loginUser } = require("../controllers/authController");
+const { registerUser, loginUser } = require("../controller/authController");
 
 // A router is a small group of routes
 const router = express.Router();

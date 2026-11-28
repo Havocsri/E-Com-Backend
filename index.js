@@ -9,6 +9,9 @@ const cors = require("cors");
 // Import the function that connects to MongoDB
 const connectDB = require("./config/db");
 
+// Import the auth routes (register and login)
+const authRoutes = require("./routes/authRoutes");
+
 // Create the express app. "app" is our server.
 const app = express();
 
@@ -19,10 +22,12 @@ app.use(cors());
 // Let the server read JSON sent in request bodies
 app.use(express.json());
 
-// A simple test route. Open http://localhost:5000 in the browser to check the server is alive.
 app.get("/", (req, res) => {
   res.send("E-commerce API is running");
 });
+
+// Every URL starting with /api/auth goes to authRoutes
+app.use("/api/auth", authRoutes);
 
 const PORT = process.env.PORT || 5000;
 
