@@ -14,7 +14,6 @@ const app = express();
 
 connectDB();
 
-// Allow requests from other origins (the React app runs on another port)
 app.use(cors());
 
 // Let the server read JSON sent in request bodies
