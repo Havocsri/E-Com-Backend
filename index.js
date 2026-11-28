@@ -21,6 +21,9 @@ const orderRoutes = require("./routes/orderRoutes");
 // Import the cart routes (view, add, change quantity, remove, clear)
 const cartRoutes = require("./routes/cartRoutes");
 
+// Import the favorite routes (heart button add and remove)
+const favoriteRoutes = require("./routes/favRoutes");
+
 // Create the express app. "app" is our server.
 const app = express();
 
@@ -40,6 +43,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/cart", cartRoutes);
+app.use("/api/favorites", favoriteRoutes);
 
 const PORT = process.env.PORT || 5000;
 
