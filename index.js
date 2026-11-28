@@ -18,6 +18,9 @@ const productRoutes = require("./routes/productRoutes");
 // Import the order routes (place order, my orders, admin orders)
 const orderRoutes = require("./routes/orderRoutes");
 
+// Import the cart routes (view, add, change quantity, remove, clear)
+const cartRoutes = require("./routes/cartRoutes");
+
 // Create the express app. "app" is our server.
 const app = express();
 
@@ -36,6 +39,7 @@ app.get("/", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/orders", orderRoutes);
+app.use("/api/cart", cartRoutes);
 
 const PORT = process.env.PORT || 5000;
 
