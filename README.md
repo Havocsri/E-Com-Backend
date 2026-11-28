@@ -12,6 +12,7 @@ This is the backend server for the E-Commerce Web project. It is built with Node
 - Password hashing
 - JWT authentication
 - Product routes
+- cart routes 
 
 ## Project Structure
 
@@ -27,6 +28,7 @@ Backend/
 │   ├── Order.js
 │   ├── Product.js
 │   └── User.js
+    └── cart.js
 ├── routes/
 │   ├── authRoutes.js
 │   └── productRoutes.js
