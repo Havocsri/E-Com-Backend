@@ -22,6 +22,9 @@ Backend/
 │   └── db.js
 ├── controller/
 │   └── authController.js
+    └──orderController.js
+    └──productController.js
+    └──cartController.js
 ├── middleware/
 │   └── authMiddleware.js
 ├── models/
@@ -32,6 +35,7 @@ Backend/
 ├── routes/
 │   ├── authRoutes.js
 │   └── productRoutes.js
+    └── orderController.js
 ├── index.js
 ├── package.json
 └── .env
