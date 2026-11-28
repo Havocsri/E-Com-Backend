@@ -13,7 +13,10 @@ const userSchema = new mongoose.Schema(
     password: { type: String, required: true, minlength: 6 },
 
     // true means this user can manage the shop (admin)
-    isAdmin: { type: Boolean, default: false },
+        isAdmin: { type: Boolean, default: false },
+    
+            // The product ids this user has marked as favorite (heart button)
+    favorites: [{ type: mongoose.Schema.Types.ObjectId, ref: "Product" }],
   },
   { timestamps: true }
 );
