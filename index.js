@@ -6,8 +6,13 @@ const express = require("express");
 // Import cors, which lets the frontend (a different port) call this server
 const cors = require("cors");
 
+// Import the function that connects to MongoDB
+const connectDB = require("./config/db");
+
 // Create the express app. "app" is our server.
 const app = express();
+
+connectDB();
 
 // Allow requests from other origins (the React app runs on another port)
 app.use(cors());
