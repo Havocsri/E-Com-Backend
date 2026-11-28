@@ -1,6 +1,6 @@
 const Order = require("../models/Order");
 const Product = require("../models/Product");
-
+const Cart = require("../models/cart");
 
 const createOrder = async (req, res) => {
   try {
@@ -62,7 +62,10 @@ const createOrder = async (req, res) => {
       totalPrice,
       shippingAddress: shippingAddress.trim(),
     });
-
+     
+       // The order is placed, so empty this user's saved cart
+      await Cart.findOneAndUpdate({ user: req.user._id }, { items: [] });
+      
     res.status(201).json(order);
   } catch (error) {
     res.status(500).json({ message: error.message });
