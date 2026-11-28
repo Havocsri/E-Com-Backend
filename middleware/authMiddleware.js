@@ -4,7 +4,7 @@ const User = require("../models/User");
 // Check the request has a valid login token.
 // Routes that need login will use this before running.
 const protect = async (req, res, next) => {
-  let token;
+  let token= req.cookies.token;;
 
   // The token is sent in the header like: "Bearer abc123"
     if (req.headers.authorization && req.headers.authorization.startsWith("Bearer")) {

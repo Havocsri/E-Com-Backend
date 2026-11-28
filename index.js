@@ -24,15 +24,22 @@ const cartRoutes = require("./routes/cartRoutes");
 // Import the favorite routes (heart button add and remove)
 const favoriteRoutes = require("./routes/favRoutes");
 
+
+const cookieParser = require("cookie-parser");
+
 // Create the express app. "app" is our server.
 const app = express();
 
 connectDB();
 
-app.use(cors());
+app.use(cors({ origin: "http://localhost:5173", credentials: true }));
 
 // Let the server read JSON sent in request bodies
 app.use(express.json());
+
+
+// Read cookies from every request (needed to find the login token)
+app.use(cookieParser());
 
 app.get("/", (req, res) => {
   res.send("E-commerce API is running");
