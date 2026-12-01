@@ -30,6 +30,8 @@ const getCart = async (req, res) => {
         images: item.product.images,
         stock: item.product.stock,
         qty: item.qty,
+        originalPrice: item.product.originalPrice,
+        discount: item.product.discount
       }));
 
     res.json(items);

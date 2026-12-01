@@ -17,6 +17,12 @@ const productSchema = new mongoose.Schema(
 
     
     stock: { type: Number, default: 0, min: 0 },
+
+    originalPrice: { type: Number, required: true },
+    
+    discount: { type: Number, default: 0 },
+    
+
   },
   { timestamps: true } 
 );
