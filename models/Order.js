@@ -14,7 +14,7 @@ const orderSchema = new mongoose.Schema(
         name: String,
         price: Number,
         qty: Number,
-        image: String,
+        images: String,
       },
     ],
 
@@ -30,7 +30,7 @@ const orderSchema = new mongoose.Schema(
     // Order progress. It can only be one of these three values.
     status: {
       type: String,
-      enum: ["Pending", "Shipped", "Delivered"],
+      enum: ["Pending", "Shipped", "Delivered","Cancelled"],
       default: "Pending",
     },
   },

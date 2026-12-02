@@ -46,7 +46,7 @@ const createOrder = async (req, res) => {
         name: product.name,
         price: product.price,
         qty,
-        image: product.image,
+        images: product.images[0],
       });
     }
 
