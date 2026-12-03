@@ -32,7 +32,7 @@ const app = express();
 
 connectDB();
 
-app.use(cors({ origin: "https://lavirs-ecommerce.netlify.app", credentials: true }));
+app.use(cors({ origin:["http://localhost:5173", "https://lavirs-ecommerce.netlify.app"], credentials: true }));
 
 // Let the server read JSON sent in request bodies
 app.use(express.json());
