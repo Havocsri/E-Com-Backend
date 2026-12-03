@@ -13,7 +13,7 @@ const sendTokenCookie = (res, user) => {
   res.cookie("token", generateToken(user._id), {
     httpOnly: true,   
     sameSite: isProduction ? "none" : "lax",  
-    secure:isProduction, 
+    secure:true, 
     maxAge: days * 24 * 60 * 60 * 1000, // Same time as the token, in milliseconds
   });
 };
