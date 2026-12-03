@@ -21,7 +21,24 @@ const productSchema = new mongoose.Schema(
     originalPrice: { type: Number, required: true },
     
     discount: { type: Number, default: 0 },
+
     
+    category: {  type: String, required: true, trim: true,},
+
+    
+    brand: {  type: String,  required: true,trim: true, },
+
+    
+    color: { type: [String],default: [], },
+
+   
+    material: { type: String,default: "", },
+
+    
+    numberOfReviews: { type: Number,default: 0, },
+    
+
+    rating: { type: Number, default: 0, min: 0, max: 5,},
 
   },
   { timestamps: true } 
