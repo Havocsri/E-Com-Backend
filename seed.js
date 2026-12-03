@@ -31,7 +31,7 @@ const adminPassword = process.env.ADMIN_PASSWORD;
     process.exit(1);
   }
 
-  // Create the admin only if it does not exist yet
+  // Find existing admin
   const adminExists = await User.findOne({ email: adminEmail });
   if (!adminExists) {
     await User.create({
@@ -40,7 +40,11 @@ const adminPassword = process.env.ADMIN_PASSWORD;
       password: adminPassword,
       isAdmin: true,
     });
-  }
+  } else {
+  // Update existing user as admin
+  adminExists.isAdmin = true;
+  await adminExists.save();
+}
 
   console.log("Seed done: products and admin ready");
 

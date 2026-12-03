@@ -73,5 +73,14 @@ const logoutUser = (req, res) => {
   res.json({ message: "Logged out" });
 };
 
+// Get logged-in user details
+const getProfile = async (req, res) => {
+  try {
+    res.json(req.user);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
 
-module.exports = { registerUser, loginUser,logoutUser};
+module.exports = { registerUser, loginUser,logoutUser,
+  getProfile};
