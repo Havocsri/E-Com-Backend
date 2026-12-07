@@ -5,7 +5,7 @@ const Cart = require("../models/cart");
 const createOrder = async (req, res) => {
   try {
     
-    const { items, shippingAddress } = req.body;
+    const { items, shippingAddress, buyNow } = req.body;
 
     // An order needs at least one item
     if (!items || items.length === 0) {
@@ -63,7 +63,13 @@ const createOrder = async (req, res) => {
       shippingAddress: shippingAddress.trim(),
     });
      
-      await Cart.findOneAndUpdate({ user: req.user._id }, { items: [] });
+        // Clear cart only for normal cart checkout
+          if (!buyNow) {
+             await Cart.findOneAndUpdate(
+             { user: req.user._id },
+               { items: [] }
+             );
+           }
       
     res.status(201).json(order);
   } catch (error) {
