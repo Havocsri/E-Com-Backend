@@ -60,7 +60,7 @@ jobs:
           COMMAND_ID=$(aws ssm send-command \
             --instance-ids i-0370c1a2f79134056 \
             --document-name "AWS-RunShellScript" \
-            --parameters 'commands=["sudo -iu ubuntu bash -lc '\''cd /home/ubuntu/E-Com-Backend && git config --global --add safe.directory /home/ubuntu/E-Com-Backend && git pull origin main && npm ci && pm2 restart lavirs-backend'\''"]' \
+            --parameters 'commands=["sudo chown -R ubuntu:ubuntu /home/ubuntu/E-Com-Backend","sudo -iu ubuntu bash -lc '\''cd /home/ubuntu/E-Com-Backend && git pull origin main && npm ci && pm2 restart lavirs-backend'\''"]' \
             --query "Command.CommandId" \
             --output text)
 
