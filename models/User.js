@@ -10,7 +10,13 @@ const userSchema = new mongoose.Schema(
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
 
     // Password must be at least 6 characters
-    password: { type: String, required: true, minlength: 6 },
+    password: {
+      type: String, required: true, minlength: 8,
+      match: [
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/,
+        "Password must contain uppercase, lowercase and a number",
+      ]
+    },
 
     // true means this user can manage the shop (admin)
         isAdmin: { type: Boolean, default: false },
