@@ -3,10 +3,9 @@ const User = require("../models/User");
 
 const days = 7;
 const isProduction = process.env.NODE_ENV === "production";
-//expires after 50 days 
+//expires after 7 days 
 const generateToken = (id) =>
   jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: `${days}d` });
-
 
 // Put the token inside a cookie named "token"
 const sendTokenCookie = (res, user) => {
@@ -17,7 +16,6 @@ const sendTokenCookie = (res, user) => {
     maxAge: days * 24 * 60 * 60 * 1000, // Same time as the token, in milliseconds
   });
 };
-
 
 // Build the user info we send back to the frontend
 const formatUser = (user) => ({
@@ -33,7 +31,7 @@ const registerUser = async (req, res) => {
     const { name, email, password } = req.body;
 
     // Check that this email is not already used
-    const exists = await User.findOne({ email: email?.toLowerCase() });
+    const exists = await User.exists({ email: email?.toLowerCase() });
     if (exists) {
       return res.status(400).json({ message: "This email is already registered" });
     }
@@ -82,5 +80,4 @@ const getProfile = async (req, res) => {
   }
 };
 
-module.exports = { registerUser, loginUser,logoutUser,
-  getProfile};
+module.exports = { registerUser, loginUser,logoutUser,  getProfile};

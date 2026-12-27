@@ -9,7 +9,7 @@ const getProducts = async (req, res) => {
       : {};
 
     // Find the products, newest first
-    const products = await Product.find(filter).sort({ createdAt: -1 });
+    const products = await Product.find(filter).sort({ createdAt: -1 }).lean();
     res.json(products);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -19,7 +19,7 @@ const getProducts = async (req, res) => {
 // Get one product using its id from the URL
 const getProductById = async (req, res) => {
   try {
-    const product = await Product.findById(req.params.id);
+    const product = await Product.findById(req.params.id).lean();
 
     // If no product has this id, say so
     if (!product) {
@@ -39,7 +39,6 @@ const createProduct = async (req, res) => {
     const product = await Product.create(req.body);
     res.status(201).json(product);
   } catch (error) {
-   
     res.status(400).json({ message: error.message });
   }
 };

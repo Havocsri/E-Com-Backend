@@ -22,7 +22,7 @@ const createOrder = async (req, res) => {
 
     // Step 1: check every product and its stock BEFORE changing anything
     for (const item of items) {
-      const product = await Product.findById(item.product);
+      const product = await Product.findById(item.product).select("stock price name images").lean();
       if (!product) {
         return res.status(404).json({ message: "A product in your cart was not found" });
       }
