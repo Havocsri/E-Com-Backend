@@ -43,5 +43,7 @@ const productSchema = new mongoose.Schema(
   },
   { timestamps: true } 
 );
+// Index orders by newest date
+productSchema.index({ createdAt: -1 });
 
 module.exports = mongoose.model("Product", productSchema);

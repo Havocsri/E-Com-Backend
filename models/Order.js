@@ -20,7 +20,6 @@ const orderSchema = new mongoose.Schema(
 
     // Total amount to pay
     totalPrice: { type: Number, required: true },
-
     
     shippingAddress: { type: String, required: true },
 
@@ -36,5 +35,7 @@ const orderSchema = new mongoose.Schema(
   },
   { timestamps: true } // Adds createdAt and updatedAt automatically
 );
+// Index orders by user and newest date
+orderSchema.index({ user: 1, createdAt: -1 });
 
 module.exports = mongoose.model("Order", orderSchema);
