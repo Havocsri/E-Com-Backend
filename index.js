@@ -24,7 +24,6 @@ const cartRoutes = require("./routes/cartRoutes");
 // Import the favorite routes (heart button add and remove)
 const favoriteRoutes = require("./routes/favRoutes");
 
-
 const cookieParser = require("cookie-parser");
 
 // Create the express app. "app" is our server.

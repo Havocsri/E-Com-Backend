@@ -1,7 +1,7 @@
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 
-const days = 50;
+const days = 7;
 const isProduction = process.env.NODE_ENV === "production";
 //expires after 50 days 
 const generateToken = (id) =>
